@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mellaw Bchaw</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;600;700&display=swap');
+
+        :root {
+            --bg-color: #fffde6; /* Light yellow background */
+            --card-bg: #fffdf0;
+            --primary-pink: #ffccd5;
+            --message-box-bg: #ffeef2; /* Light pink box for your message */
+            --accent-pink: #ff5e7e;
+            --text-color: #614141;
+            --border-color: #f7e7c4;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: var(--card-bg);
+            border: 3px solid #fcebb6;
+            border-radius: 24px;
+            padding: 35px;
+            box-shadow: 0 12px 35px rgba(230, 210, 150, 0.25);
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .main-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 5rem;
+            color: #d48200;
+            margin: 0;
+            text-shadow: 2px 2px 0px #fff;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        .welcome-box {
+            background: #ffffff;
+            border: 2px dashed #ffd56b;
+            border-radius: 18px;
+            padding: 20px;
+            display: inline-block;
+            width: 90%;
+        }
+
+        .click-btn {
+            background: linear-gradient(135deg, #ffd36e, #ffaa00);
+            color: #5c3a00;
+            border: none;
+            padding: 12px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 170, 0, 0.2);
+            margin: 10px 0;
+            transition: 0.2s;
+        }
+        .click-btn:hover { transform: scale(1.03); }
+
+        /* Top Badges */
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        .badge-card {
+            background: #fff;
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        /* Games Section Layout */
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #b56c70;
+            margin-bottom: 25px;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background: #fff;
+            border: 2px solid var(--border-color);
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.01);
+            position: relative;
+        }
+
+        .game-card h3 {
+            margin-top: 0;
+            font-size: 1.1rem;
+            color: #d64566;
+        }
+
+        .game-card p {
+            font-size: 0.85rem;
+            color: #9c7272;
+            margin: 5px 0 15px 0;
+        }
+
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .emoji-btn {
+            background: #fff9eb;
+            border: 2px solid #fce2a6;
+            border-radius: 12px;
+            padding: 15px 5px;
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .emoji-btn:hover { background: #ffeebb; }
+
+        .memory-text {
+            font-size: 0.75rem;
+            background: #fff0f2;
+            border: 1px solid var(--primary-pink);
+            border-radius: 8px;
+            padding: 8px 4px;
+            margin-top: 5px;
+            display: none;
+            min-height: 35px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .input-field {
+            width: 85%;
+            padding: 10px;
+            border: 2px solid #ffd56b;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            text-align: center;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .unlock-btn {
+            background: #ffd166;
+            color: #7a5800;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        .password-prize {
+            margin-top: 15px;
+            background: #fff3f5;
+            border: 1px dashed var(--accent-pink);
+            padding: 10px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        /* Custom Sticker Graphics using CSS */
+        .kiss-sticker {
+            width: 50px;
+            height: 35px;
+            background: radial-gradient(ellipse at center, #ff2e59 0%, #ff6b8b 70%, transparent 70%);
+            margin: 10px auto 0 auto;
+            position: relative;
+            clip-path: polygon(10% 20%, 40% 50%, 50% 10%, 60% 50%, 90% 20%, 100% 60%, 50% 100%, 0% 60%);
+            animation: pop 0.4s ease-out;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0); }
+            80% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Love Meters Section */
+        .love-meters {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .meter-card {
+            background: #fff;
+            border: 2px solid var(--border-color);
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .range-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 12px;
+            border-radius: 10px;
+            background: #ffe4e1;
+            outline: none;
+            margin: 20px 0;
+        }
+        .range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--accent-pink);
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+
+        .heart-clicker {
+            background: linear-gradient(135deg, #ff8da1, #ff5e7e);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin: 15px auto;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 10px rgba(255, 94, 126, 0.3);
+            transition: transform 0.1s;
+        }
+        .heart-clicker:active { transform: scale(0.92); }
+
+        /* Message Box - Light Pink Theme */
+        .message-box {
+            background: var(--message-box-bg);
+            border: 2px solid #ffaec1;
+            border-radius: 20px;
+            padding: 30px;
+            line-height: 1.6;
+            white-space: pre-wrap; /* Keeps user input formatted line-by-line precisely without adding spaces */
+        }
+
+        .message-header {
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: #d64566;
+        }
+
+        .divider {
+            border-top: 1px dashed #ffaec1;
+            margin: 20px 0;
+        }
+
+        .bold-heading {
+            font-weight: bold;
+            color: #4f3333;
+        }
+
+        .center-text {
+            text-align: center;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 35px;
+            font-size: 0.95rem;
+            color: #b56c70;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1 class="main-title">Mellaw bchaw!</h1>
+        <div class="subtitle">🎀💋🥺🫠 Melliwww Pyaaallliw Jawnnn! 🫠🥺💋🎀</div>
+        
+        <div class="welcome-box">
+            <p style="margin: 0 0 10px 0; font-weight: 600;">Helloo my jaan! Welcome to my little world 💖</p>
+            <button class="click-btn" onclick="alert('You are the sweetest part of my day! 🥰')">Click Me 💛</button>
+            <p style="margin: 10px 0 0 0; font-size: 0.9rem; color: #8a6a6a;">Something cute is waiting for youu ♡</p>
+        </div>
+    </div>
+
+    <div class="badges-grid">
+        <div class="badge-card">⭐ Made with Love 💖</div>
+        <div class="badge-card">🎀 Just for Youu 💗</div>
+        <div class="badge-card">🌸 Forever Yours 💘</div>
+    </div>
+
+    <div class="section-title">Fun Games For You</div>
+
+    <div class="games-grid">
+        <div class="game-card">
+            <h3>🎁 Memory Hunnt</h3>
+            <p>Click on the emojis to reveal the memory!</p>
+            <div class="emoji-grid">
+                <div>
+                    <button class="emoji-btn" onclick="revealMemory(1, this)">🎁</button>
+                    <div id="mem1" class="memory-text">akhriii sans tk pyaar krunga It's No. 1</div>
+                </div>
+                <div>
+                    <button class="emoji-btn" onclick="revealMemory(2, this)">🌸</button>
+                    <div id="mem2" class="memory-text">hud ko b war du tujh pr It's No. 2</div>
+                </div>
+                <div>
+                    <button class="emoji-btn" onclick="revealMemory(3, this)">⭐</button>
+                    <div id="mem3" class="memory-text">merii zareeen kuch ghlt nhi kr sktiii 🥺💘 It's No. 3</div>
+                </div>
+            </div>
+            <p id="mem-status" style="font-size: 0.8rem; color: #e05375; font-weight: 600; display:none; margin-top:10px;">You found all the memories! 🥺💛</p>
+        </div>
+
+        <div class="game-card">
+            <h3>🔒 Secret Password</h3>
+            <p>Enter the secret to unlock!</p>
+            <input type="text" id="passInput" class="input-field" placeholder="Type password here...">
+            <button class="unlock-btn" onclick="checkPassword()">Unlock ✨</button>
+            <div id="passPrize" class="password-prize">
+                <p style="margin: 0; font-weight: bold; font-size: 0.9rem; color: #c43756;">mellly noonew ko to shb ptaw ae 🤧👒🫠🍼</p>
+                <div class="kiss-sticker" title="Kiss Sticker!"></div>
+            </div>
+        </div>
+
+        <div class="game-card">
+            <h3>🔎 Dhondo Kidelll ae Dudu</h3>
+            <p style="font-weight: 600; color: #402b2b;">Click any emoji... feeder kahin chupa hai! 👀</p>
+            <div class="emoji-grid">
+                <button class="emoji-btn dudu-btn" onclick="searchFeeder(this, false)">🎀</button>
+                <button class="emoji-btn dudu-btn" onclick="searchFeeder(this, false)">💖</button>
+                <button class="emoji-btn dudu-btn" onclick="searchFeeder(this, false)">💛</button>
+                <button class="emoji-btn dudu-btn" onclick="searchFeeder(this, true)">🐥</button>
+                <button class="emoji-btn dudu-btn" onclick="searchFeeder(this, false)">🧸</button>
+                <button class="emoji-btn dudu-btn" onclick="searchFeeder(this, false)">🌸</button>
+            </div>
+            <div id="dudu-result" style="font-size: 0.85rem; font-weight: 700; min-height: 20px; color: #d64566;">???</div>
+            <div id="dudu-sticker" style="display:none;"><div class="kiss-sticker"></div></div>
+        </div>
+    </div>
+
+    <div class="love-meters">
+        <div class="meter-card">
+            <h3>💖 How Much Do You Love Mellaw?</h3>
+            <p>Slide the heart to show your love</p>
+            <input type="range" min="0" max="100" value="100" class="range-slider" id="loveSlider" oninput="updateLoveVal(this.value)">
+            <p style="font-size: 1.4rem; font-weight: bold; color: var(--accent-pink); margin: 5px 0;" id="lovePercent">100%</p>
+            <p style="margin: 0; font-size: 0.9rem; font-weight: 600;" id="loveStatement">Infinite love for youu! ♡</p>
+        </div>
+
+        <div class="meter-card">
+            <h3>💖 Click The Heart</h3>
+            <p>Click the heart as many times as you can!</p>
+            <button class="heart-clicker" onclick="countClicks()">❤️</button>
+            <p style="margin: 10px 0 0 0; font-size: 0.95rem; font-weight: 600;" id="clickCountLabel">You clicked 0 times! ✨</p>
+        </div>
+    </div>
+
+    <div class="message-box"><div class="message-header">💌 My Special Message 💌</div>🎀💋🥺🫠 Melliwww Pyaaallliw Jawnnn! 🫠🥺💋🎀
+
+Yeh mehhh ounnn jarriwww! 🫠🫠💗
+Awptiii manooo!! Shotttiw shii mehnttt 😭🫂
+Mujhhhyyy klnaaa nhi ataaa tha plll sheeekh gaiunnn 🫠🫠💗
+
+Ummmm nmmm melllyyyy nooonewww 🫠🎀💋,
+Mellllyyhhh gulluwwwww! 🫠💗
+Mellliwww jawwwwnnn! 🎀🫠
+Melllyhhh gudddyhhh! 🍼💘
+Melllyhhh pyaaallyhhh bshyyyy 🎀💘🫂🫠🍼
+Olll mellllaawww “HAALLOOOONNN” 🫠🫠💋🎀
+
+Awwpkyyy annyyy shyyy melliwww zindagiii bowhttt pyariii olll color fulll ho gyi hhh 🫠🎀🌈
+Jeshyyy kisiii musawirrr nyyy rngggg bhrhhh diyehhh honn 💗🎨🫠
+
+<span class="bold-heading">TMHARYYY ANYYY SHY PEHLYYY TO DOSHTTT,
+MEH KUSHHH V NHI THIII 😭💋
+ABB MEH SHBB KUSHH HUNN 🫠🎀</span>
+
+MELLAWWW AIK BABYH HHH SHOTTAWW SHARAWWW 😭🍼💋🎀🫠
+
+MELLAWWW AIK SHOHAR HHH
+(ZUBANII NIKAH HO CHUKA KLY KLY 🫠😭💍)
+
+OLL WOH MELLAW AIKK DOSHT B HHH 🫂💗
+
+OR SBBB SHY HASHEEEN BAAT MERI JAWWNN 🥺🎀💋
+MERAA PYAAR VV HOO 💗💋🌏🎀🫠
+
+<div class="center-text" style="font-weight: bold; margin: 15px 0;">🎀✨🎀 HAPPY 1 YEAR WITH EACH OTHER 🎀✨🎀
+🌷 (26 JUNE 2025) 🌷</div>
+Mehhh wadddaw krtiunnn hmeshaaa hushhh rkhungiii!! 🫠💗🎀
+
+Tmharyyy saath zindagiii brhhh akhriii saaans tk rahungiii 🫠🫠🎀🌏
+
+Hrrr mushqilll meh saaath dungiiii!! 🫂💗
+
+Jooo mujhhh syyy huwaaa krungiwwww 🍼🫠
+
+Prrr wadddawh krtiii hun k meh….
+
+<span class="center-text" style="display: block; font-weight: bold; color: #e63956;">💗🎀🫂🌏
+********* HMESHA APP K SAAATH RAHUNGIII *********
+🫠🫠💗🎀🌏🫂</span>
+<span class="center-text" style="display: block; font-weight: bold; font-size: 1.15rem; margin-top: 15px;">🌙✨💋
+“ L O V E  Y O U H  J A W W W N N !! ”
+💋💗🌙👒✨</span></div>
+
+    <div class="footer-note">🎁 Made with all my love for youu 💛</div>
+
+</div>
+
+<script>
+    // Memory Hunnt Game Logic
+    let revealedCount = 0;
+    const trackedReveal = {1: false, 2: false, 3: false};
+    function revealMemory(num, element) {
+        const textElement = document.getElementById('mem' + num);
+        if (textElement.style.display !== 'flex') {
+            textElement.style.display = 'flex';
+            element.style.background = '#ffe5ec';
+            if(!trackedReveal[num]) {
+                trackedReveal[num] = true;
+                revealedCount++;
+            }
+        }
+        if (revealedCount === 3) {
+            document.getElementById('mem-status').style.display = 'block';
+        }
+    }
+
+    // Secret Password Game Logic
+    function checkPassword() {
+        const input = document.getElementById('passInput').value.trim().toLowerCase();
+        if (input === 'nooniw') {
+            document.getElementById('passPrize').style.display = 'block';
+        } else {
+            alert('Wrong secret! Try again sweetie 🥺');
+        }
+    }
+
+    // Dhondo Kidelll ae Dudu Game Logic
+    function searchFeeder(btn, isFeeder) {
+        const resultDisplay = document.getElementById('dudu-result');
+        const stickerDisplay = document.getElementById('dudu-sticker');
+        
+        // Reset all buttons look
+        document.querySelectorAll('.dudu-btn').forEach(b => b.style.background = '#fff9eb');
+        
+        if (isFeeder) {
+            btn.textContent = "🍼";
+            btn.style.background = "#ffd6e0";
+            resultDisplay.innerHTML = "🎉 You Won! Found the Dudu Feeder! 🥺💘";
+            stickerDisplay.style.display = 'block';
+        } else {
+            btn.textContent = "❌";
+            btn.style.background = "#f5f5f5";
+            resultDisplay.innerHTML = "Oh no, try another emoji! 👀";
+            stickerDisplay.style.display = 'none';
+        }
+    }
+
+    // Love Meter Sliders Logic
+    function updateLoveVal(val) {
+        document.getElementById('lovePercent').innerText = val + '%';
+        const label = document.getElementById('loveStatement');
+        if(val == 100) {
+            label.innerText = "Infinite love for youu! ♡";
+        } else if(val > 75) {
+            label.innerText = "So much love! 🥰";
+        } else if(val > 40) {
+            label.innerText = "Hehe, keep sliding it up! 💖";
+        } else {
+            label.innerText = "Slide to 100% now! 😤❤️";
+        }
+    }
+
+    // Click Counter Logic
+    let clickScore = 0;
+    function countClicks() {
+        clickScore++;
+        document.getElementById('clickCountLabel').innerText = `You clicked ${clickScore} times! ✨`;
+    }
+</script>
+
+</body>
+</html>
